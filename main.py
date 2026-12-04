@@ -12,28 +12,18 @@ def main() -> None:
     print(diagram.draw_mermaid())
     print(diagram.draw_ascii())
 
-    request = HumanMessage(
-        content=(
-            "Write one X post of at most 280 characters about how this LangGraph "
-            "reflection agent works. Use these implementation facts: the generate node "
-            "writes a draft, the reflect node critiques it, and the graph adds the "
-            "feedback to its message history. The generate node reads that history "
-            "to revise the draft. The loop changes the draft text while the model "
-            "weights stay fixed."
-        )
-    )
+    prompt = input("What would you like the agent to write? ").strip()
+    request = HumanMessage(content=prompt)
     print("Drafting the X post...", file=sys.stderr, flush=True)
     final_draft = None
     try:
         for update in graph.stream({"messages": [request]}, stream_mode="updates"):
             if GENERATE in update:
                 final_draft = update[GENERATE]["messages"][-1]
+                print(f"\nDraft:\n{final_draft.text}", file=sys.stderr, flush=True)
             elif REFLECT in update:
-                print(
-                    "Critique received. Revising the draft...",
-                    file=sys.stderr,
-                    flush=True,
-                )
+                critique = update[REFLECT]["messages"][-1]
+                print(f"\nCritique:\n{critique.text}", file=sys.stderr, flush=True)
     except APITimeoutError:
         raise SystemExit("An OpenAI request timed out. Run the agent again.") from None
     except APIConnectionError:
