@@ -5,7 +5,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage
 from langgraph.graph import END, StateGraph
 from langgraph.graph.message import add_messages
-from langgraph.types import Command
+from langgraph.types import Command, N
 
 from chains import build_chains
 
@@ -13,13 +13,12 @@ GENERATE = "generate"
 REFLECT = "reflect"
 MAX_HISTORY_MESSAGES = 6
 
-
 class MessageState(TypedDict):
     # LangGraph appends new message IDs and replaces messages with matching IDs.
     messages: Annotated[list[BaseMessage], add_messages]
 
 
-def should_continue(state: MessageState) -> Command[Literal["reflect", "__end__"]]:
+def should_continue(state: MessageState) -> Command[N] | Command[str]:
     """Route to reflection until the conversation passes the message limit."""
     if len(state["messages"]) > MAX_HISTORY_MESSAGES:
         return Command(goto=END)
