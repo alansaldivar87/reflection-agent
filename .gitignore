@@ -1,3 +1,10 @@
 .env
 __pycache__/
 *.py[cod]
+
+# Runtime data: vector store, checkpoints, logs
+.data/
+
+# Eval run outputs (the baseline is committed separately)
+evals/results/*
+!evals/results/.gitkeep

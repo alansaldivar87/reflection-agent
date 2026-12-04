@@ -12,3 +12,29 @@ dependencies = [
     "langgraph>=1.2.24",
     "python-dotenv>=1.2.4",
 ]
+
+[project.scripts]
+reflection-agent = "reflection_agent.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reflection_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: calls real model providers; needs OPENAI_API_KEY; never runs in CI"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+src = ["src", "tests"]
+# Code blocks in the Markdown docs are illustrative, not source.
+extend-exclude = ["*.md"]

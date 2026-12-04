@@ -1,5 +1,5 @@
 from functools import cache
-from typing import Annotated, Literal, TypedDict
+from typing import Annotated, TypedDict
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage
@@ -7,11 +7,12 @@ from langgraph.graph import END, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import Command, N
 
-from chains import build_chains
+from reflection_agent.models import build_chains
 
 GENERATE = "generate"
 REFLECT = "reflect"
 MAX_HISTORY_MESSAGES = 6
+
 
 class MessageState(TypedDict):
     # LangGraph appends new message IDs and replaces messages with matching IDs.

@@ -3,7 +3,7 @@ import sys
 from langchain_core.messages import HumanMessage
 from openai import APIConnectionError, APITimeoutError
 
-from graph import GENERATE, REFLECT, build_graph
+from reflection_agent.graph import GENERATE, REFLECT, build_graph
 
 
 def main() -> None:

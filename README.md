@@ -38,7 +38,7 @@ Keep `.env` local. Git ignores it.
 ## Run
 
 ```shell
-uv run python main.py
+uv run reflection-agent
 ```
 
 This prints the Mermaid and ASCII diagrams, runs the sample request through
@@ -46,6 +46,8 @@ the draft and critique loop using your OpenAI key, and prints the final model re
 
 ## Code layout
 
-- `main.py` is the command-line entry point.
-- `graph.py` defines conversation state, graph nodes, and the routing rule.
-- `chains.py` defines the prompts and builds both chains with a shared chat model.
+- `src/reflection_agent/cli.py` is the command-line entry point.
+- `src/reflection_agent/graph.py` defines conversation state, graph nodes, and the routing rule.
+- `src/reflection_agent/models.py` defines the prompts and builds both chains with a shared chat model.
+- `tests/` holds the test suite. Run it with `uv run python -m pytest`.
+- `ARCHITECTURE.md` is the design for the next version. `AGENTS.md` holds the rules for coding agents.
